@@ -16,7 +16,6 @@ class AppManager:
     def start(self):
         try:
 
-            # Ejecutar Datasul
             subprocess.Popen(
                 DATASUL_BAT,
                 shell=True
@@ -24,7 +23,6 @@ class AppManager:
 
             print("Esperando proceso prowin32...")
 
-            # Esperar proceso
             inicio = time.time()
 
             while time.time() - inicio < TIMEOUT:
@@ -57,7 +55,6 @@ class AppManager:
             print("Esperando Login de Datasul...")
 
 
-            # Esperar ventana Login
             inicio = time.time()
 
             while time.time() - inicio < TIMEOUT:
@@ -88,7 +85,6 @@ class AppManager:
 
                             return True
 
-
                     except Exception:
                         pass
 
@@ -107,6 +103,125 @@ class AppManager:
             )
 
             return False
+
+
+    def esperar_menu_principal(self):
+
+        print("\nEsperando menú principal de Datasul...")
+
+        inicio = time.time()
+
+        while time.time() - inicio < TIMEOUT:
+
+            ventanas = Desktop(
+                backend="win32"
+            ).windows(
+                process=self.pid
+            )
+
+
+            for ventana in ventanas:
+
+                try:
+
+                    if (
+                        ventana.class_name() == "ProMainWin"
+                        and ventana.window_text() == "Datasul EMS Framework"
+                    ):
+
+                        self.window = ventana
+
+                        print("Menú principal detectado ✔")
+                        print(
+                            "Base:",
+                            self.obtener_base()
+                        )
+
+                        return True
+
+
+                except Exception:
+                    pass
+
+
+            time.sleep(1)
+
+
+        print("No se encontró el menú principal")
+        return False
+
+
+    def obtener_base(self):
+
+        try:
+
+            controles = self.window.descendants(
+                class_name="Edit"
+            )
+
+
+            for control in controles:
+
+                texto = control.window_text()
+
+                if texto:
+                    return texto
+
+
+        except Exception:
+            pass
+
+
+        return "Base desconocida"
+
+
+    def inspeccionar_ventanas(self):
+
+        ventanas = Desktop(
+            backend="win32"
+        ).windows(
+            process=self.pid
+        )
+
+
+        print("\n=== VENTANAS DE DATASUL ===\n")
+
+
+        for i, ventana in enumerate(ventanas):
+
+            try:
+
+                print(
+                    f"""
+Índice : {i}
+Clase  : {ventana.class_name()}
+Título : {ventana.window_text()}
+Handle : {ventana.handle}
+-----------------------------
+"""
+                )
+
+
+                for control in ventana.descendants():
+
+                    try:
+
+                        print(
+                            "  └─",
+                            control.class_name(),
+                            "|",
+                            control.window_text()
+                        )
+
+                    except Exception:
+                        pass
+
+
+            except Exception as e:
+
+                print(
+                    f"Error inspeccionando ventana: {e}"
+                )
 
 
     def close(self):
