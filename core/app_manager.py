@@ -236,3 +236,35 @@ Handle : {ventana.handle}
             print(
                 f"Error cerrando Datasul: {e}"
             )
+            
+    def inspeccionar_uia(self):
+
+        from pywinauto import Desktop
+
+        ventanas = Desktop(
+            backend="uia"
+        ).windows(
+            process=self.pid
+        )
+
+        print("\n=== INSPECCION UIA ===\n")
+
+        for ventana in ventanas:
+
+            print(
+                "VENTANA:",
+                ventana.window_text(),
+                "|",
+                ventana.class_name()
+            )
+
+            for control in ventana.descendants():
+
+                try:
+                    print(
+                        control.class_name(),
+                        "|",
+                        control.window_text()
+                    )
+                except:
+                    pass
