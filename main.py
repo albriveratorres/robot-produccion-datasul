@@ -12,6 +12,9 @@ from pages.mensaje_page import MensajePage
 from pages.indicadores_produccion_page import IndicadoresProduccionPage
 from pages.cerrar_txt_CPPIND001_page import CerrarTxtCPPIND001Page
 from pages.proceso_reporte_page import ProcesoReportePage
+from pages.cerrar_indicadores_page import CerrarIndicadoresPage
+from pages.cerrar_produccion_page import CerrarProduccionPage
+from pages.logout_page import LogoutPage
 import time
 
 
@@ -88,65 +91,68 @@ def main():
 
 
     indicadores = IndicadoresProduccionPage()
-    
-    handles_iniciales = {
-        v.handle for v in datasul.obtener_ventanas()
-    }
-    
-    print("\n=== HANDLES INICIALES ===")
-
-    for h in handles_iniciales:
-        print(h)
-
 
     indicadores.click_ejecutar()
     
     proceso = ProcesoReportePage(
-    datasul,
-    handles_iniciales
+    datasul
     )
 
-    ventana_final = proceso.esperar_proceso()
+    indicadores.click_ejecutar()
 
-    if not ventana_final:
-        print("Error esperando la finalización del reporte")
+    indicadores.click_ejecutar()
+
+    print("Esperando 75 segundos a que termine la generación del reporte...")
+    time.sleep(75)
+
+    print("Reporte terminado, iniciando fase de validación de ventanas...")
+
+    # Instanciar el manejador de la ventana txt/tmp
+    cerrar_txt = CerrarTxtCPPIND001Page(datasul.window)
+
+    # --- DETECCIÓN DE VENTANA ABIERTA ---
+    # Le damos un margen de segundos extra por si el sistema va lento
+    if cerrar_txt.esta_abierta(timeout=10):
+        cerrar_txt.cerrar()
+    else:
+        print("El flujo se detuvo: No se detectó la ventana esperada.")
         return
 
+    print("Primera ventana procesada correctamente. Continuando con el flujo principal...")
+    
+    print("Iniciando cierre de la ventana Indicadores de Producción...")
+    cerrar_indicadores = CerrarIndicadoresPage()
+    
+    if cerrar_indicadores.cerrar_ventana():
+        print("Ventana de Indicadores procesada.")
+    else:
+        print("Hubo un problema al cerrar la ventana de Indicadores.")
 
-    # Cerrar el ProAlertBox final
-    try:
-        boton_ok = ventana_final.child_window(
-            class_name="Button"
-        )
+    print("\nIniciando cierre de la ventana Producción...")
+    
+    cerrar_produccion = CerrarProduccionPage()
 
-        boton_ok.click()
+    if cerrar_produccion.cerrar_ventana():
+        print("Módulo de Producción cerrado correctamente.")
+    else:
+        print("No se pudo cerrar la ventana de Producción.")
 
-        print("✔ Mensaje final cerrado")
-
-    except Exception as e:
-        print(f"Error cerrando mensaje final: {e}")
-        return
-
-
-
-    # Espera el ciclo del reporte
-    # proceso = ProcesoReportePage(datasul)
-
-    # if not proceso.esperar_proceso():
-    #     print("Error esperando el proceso")
-    #     return
-
-    cerrar_txt = CerrarTxtCPPIND001Page(
-        datasul.window
-    )
-
+    print("\nFase de cierre terminada con éxito.")
+    
+    logout = LogoutPage(datasul.window)
+    if logout.ejecutar_logout():
+        print("✔ El robot cerró la sesión satisfactoriamente.")
+    else:
+        print("⚠ Atención: La secuencia de logout pudo no completarse.")
+        
+    
     # for i in range(30):
     #     #se checa que se este ejecutando el reporte
     #     #print(f"Intento {i}")
     #     datasul.inspeccionar_ventanas()
     #     time.sleep(1)
 
-    #datasul.inspeccionar_ventanas()
+    datasul.inspeccionar_ventanas()
     #datasul.inspeccionar_uia()
 
 

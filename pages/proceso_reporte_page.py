@@ -3,80 +3,50 @@ import time
 
 class ProcesoReportePage:
 
-    def __init__(self, datasul, handles_iniciales):
+    def __init__(self, datasul):
         self.datasul = datasul
-        self.handles_iniciales = handles_iniciales
 
 
     def esperar_proceso(self, timeout=300):
 
-        print("Esperando finalización del reporte...")
+        print("Esperando ejecución del reporte...")
 
         inicio = time.time()
         proceso_iniciado = False
 
         while time.time() - inicio < timeout:
 
-            ventanas = self.datasul.obtener_ventanas()
-
-            for ventana in ventanas:
+            for ventana in self.datasul.obtener_ventanas():
 
                 try:
                     clase = ventana.class_name()
                     titulo = ventana.window_text()
-                    handle = ventana.handle
 
-                    # Mostrar todo lo que encuentra
-                    print(
-                        f"Clase: {clase} | Título: {titulo} | Handle: {handle}"
-                    )
-
-                    # Detectar la ventana de proceso
+                    # El reporte está corriendo
                     if (
                         clase == "ProFrame"
                         and "Iniciando" in titulo
                     ):
-
-                        print("✔ SE DETECTÓ INICIANDO")
+                        if not proceso_iniciado:
+                            print("✔ Reporte iniciado")
 
                         proceso_iniciado = True
 
 
-                    # Revisar cualquier ProAlertBox
-                    if clase == "ProAlertBox":
-
-                        print("⚠ ProAlertBox encontrado")
-                        print(f"Handle: {handle}")
-                        print(
-                            "¿Es nuevo?:",
-                            handle not in self.handles_iniciales
-                        )
-
-
-                    # Detectar el final del proceso
+                    # El reporte terminó y regresó a CPPIND001
                     if (
                         proceso_iniciado
-                        and clase == "ProAlertBox"
-                        and handle not in self.handles_iniciales
+                        and clase == "ProMainWin"
+                        and "Indicadores de Produccion - CPPIND001" in titulo
                     ):
-
-                        print("✔ REPORTE TERMINADO CORRECTAMENTE")
-                        print(f"Handle final: {handle}")
-
-                        return ventana
+                        print("✔ Reporte terminado")
+                        return True
 
 
-                except Exception as e:
+                except Exception:
+                    pass
 
-                    print(
-                        f"Error leyendo ventana: {e}"
-                    )
-
-
-            # Espera medio segundo antes de volver a revisar
             time.sleep(0.5)
 
-
-        print("❌ Timeout esperando el fin del reporte")
-
-        return None
+        print("❌ Timeout esperando el reporte")
+        return False
