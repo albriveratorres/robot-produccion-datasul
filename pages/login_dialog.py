@@ -21,7 +21,7 @@ class LoginDialog:
 
         # Usuario
         campo_usuario.click_input()
-        time.sleep(0.5)
+        time.sleep(0.3)
         campo_usuario.type_keys(
             usuario,
             with_spaces=True
@@ -30,14 +30,14 @@ class LoginDialog:
 
         # Password
         campo_password.click_input()
-        time.sleep(0.5)
+        time.sleep(0.3)
         campo_password.type_keys(
             password,
             with_spaces=True
         )
 
 
-        time.sleep(0.5)
+        time.sleep(0.3)
 
 
         # Botón OK

@@ -268,3 +268,11 @@ Handle : {ventana.handle}
                     )
                 except:
                     pass
+                
+    def obtener_ventanas(self):
+
+        return Desktop(
+            backend="win32"
+        ).windows(
+            process=self.pid
+        )

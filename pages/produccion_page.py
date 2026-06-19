@@ -127,7 +127,7 @@ class ProduccionPage(BasePage):
 
             print(f"DOWN {i + 1}/11")
 
-            time.sleep(0.5)
+            time.sleep(0.3)
 
         send_keys("{ENTER}")
 

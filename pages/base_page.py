@@ -162,18 +162,18 @@ class BasePage:
         # Desde Manufactura bajar hasta Contr. Producc
         for _ in range(3):
             self.enviar_teclas("{DOWN}")
-            self.esperar(1)
+            self.esperar(.3)
 
         # Entrar al submenú Contr. Producc
         self.enviar_teclas("{RIGHT}")
-        self.esperar(1)
+        self.esperar(.3)
 
         # Navegar al menú Producción
         self.enviar_teclas("{DOWN}")
-        self.esperar(1)
+        self.esperar(.3)
 
         self.enviar_teclas("{UP}")
-        self.esperar(1)
+        self.esperar(.3)
         
         self.enviar_teclas("{ENTER}")
 
