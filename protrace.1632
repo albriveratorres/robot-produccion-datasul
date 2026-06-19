@@ -1,0 +1,70 @@
+=====================================================
+PROGRESS stack trace as of Fri Jun 19 15:12:52 2026
+=====================================================
+
+Progress OpenEdge Release 11.7 build 2016 SP08 on WINNT 
+
+Startup parameters:
+-pf P:\dlc117_32\startup.pf,-cpinternal ISO8859-1,-cpstream ISO8859-1,-cpcoll Spanish9,-cpcase Basic,-d dmy,-numsep 44,-numdec 46,(end .pf),-basekey ini,-ininame P:\SCRIPTS\WXP\ems2-local32.ini,-pf P:\SCRIPTS\WXP\Ems.pf,-mmax 65534,-nb 255,-s 200,-TB 24,-TM 24,-d dmy,-Bt 2048,-Mm 4096,-cpstream ibm850,-cpterm iso8859-1,-q,-inp 32000,-h 50,-l 10000,-T c:\tmp,(end .pf),-pf P:\SCRIPTS\WXP\Pachisa\Produccion\Ems2mult.pf,-db ems2cad,-ld mgcad,-S 18400,-H 10.11.1.3,-N tcp,-db ems2mov,-ld mgmov,-S 18401,-H 10.11.1.3,-N tcp,-db ems2mp,-ld mgmp,-S 18402,-H 10.11.1.3,-N tcp,-db ems2esp,-ld ems2esp,-S 18407,-H 10.11.1.3,-N tcp,-db ems2cpx,-ld mgcpx,-S 18412,-H 10.11.1.3,-N tcp,-db otmmfg,-ld otmmfg,-S 18413,-H 10.11.1.3,-N tcp,-db svamfg,-ld svamfg,-S 18414,-H 10.11.1.3,-N tcp,-db lctrp,-ld lctrp,-S 18417,-H 10.11.1.3,-N tcp,-db comtrp,-ld comtrp,-S 18416,-H 10.11.1.3,-N tcp,-db mgtrp,-ld mgtrp,-S 18418,-H 10.11.1.3,-N tcp,-db movtrp,-ld movtrp,-S 18419,-H 10.11.1.3,-N tcp,(end .pf),-p P:\SCRIPTS\WXP\ems2alias.p,-param MAN
+
+Exception code: C0000006 IN_PAGE_ERROR
+Fault address:  5AB32C70 01:001D1C70 P:\dlc117_32\bin\prow32.dll
+
+Registers:
+EAX:00000000
+EBX:05F38A18
+ECX:00C98340
+EDX:05F45000
+ESI:05F45578
+EDI:05F45608
+CS:EIP:0023:5AB32C70
+SS:ESP:002B:005AF324  EBP:05F38448
+DS:002B  ES:002B  FS:0053  GS:002B
+Flags:00010246
+
+
+Debugging dll: P:\dlc117_32\bin\DBGHELP.DLL
+Symbol Path:
+ P:\dlc117_32\bin;P:\dlc117_32\pdbfiles
+
+
+Call Stack:
+Address   Frame
+5AB32C70  005AF320  ProStartup+E0650
+5AB348B9  005AF334  ProStartup+E2299
+5AB475AE  005AF34C  ProStartup+F4F8E
+5AD17A9B  005AF368  pam_set_item+F345B
+5ACDBA18  005AF384  pam_set_item+B73D8
+
+
+** ABL Stack Trace **
+
+--> men\men902za.r at line -1  (p:\EMS\206B\ESP\men\men902za.r)
+    P:\SCRIPTS\WXP\ems2alias.p at line 34  (P:\SCRIPTS\WXP\ems2alias.p)
+
+** Persistent procedures/Classes **
+
+Handle  File Name
+001026  p:\EMS\206B\PROG\utp\ut-rsocial.r
+001011  p:\EMS\206B\PROG\btb\btapi910zb.r
+001003  p:\EMS\206B\PROG\utp\ut-func.r
+001002  p:\EMS\206B\PROG\utp\ut-win.r
+001000  p:\EMS\206B\PROG\btb\btb901zo.r
+
+** PROPATH **
+p:\EMS\206B\ESP,p:\EMS\206B\PROG,p:\EMS\OTM\ESP,p:\EMS\TMS401\ESP,p:\EMS\TMS401\PROG,p:\EMS\506\ESP,p:\EMS\506\PROG,p:\dlc117_32\gui,P:\dlc117_32\gui\adecomm.pl,P:\dlc117_32\gui\adecomp.pl,P:\dlc117_32\gui\adedesk.pl,P:\dlc117_32\gui\adedict.pl,P:\dlc117_32\gui\adeedit.pl,P:\dlc117_32\gui\adeicon.pl,P:\dlc117_32\gui\aderes.pl,P:\dlc117_32\gui\adeshar.pl,P:\dlc117_32\gui\adeuib.pl,P:\dlc117_32\gui\adeweb.pl,P:\dlc117_32\gui\adexml.pl,P:\dlc117_32\gui\dataadmin.pl,P:\dlc117_32\gui\OpenEdge.BusinessLogic.pl,P:\dlc117_32\gui\OpenEdge.Core.pl,P:\dlc117_32\gui\OpenEdge.ServerAdmin.pl,P:\dlc117_32\gui\prodict.pl,P:\dlc117_32\gui\protools.pl,p:\dlc117_32,p:\dlc117_32\bin
+
+** Databases (logical/type/physical) **
+   mgcad               PROGRESS  ems2cad
+   mgmov               PROGRESS  ems2mov
+   mgmp                PROGRESS  ems2mp
+   ems2esp             PROGRESS  ems2esp
+   mgcpx               PROGRESS  ems2cpx
+   otmmfg              PROGRESS  otmmfg
+   svamfg              PROGRESS  svamfg
+   lctrp               PROGRESS  lctrp
+   comtrp              PROGRESS  comtrp
+   mgtrp               PROGRESS  mgtrp
+   movtrp              PROGRESS  movtrp
+
+** End of Protrace **
